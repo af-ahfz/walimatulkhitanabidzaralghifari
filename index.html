@@ -7,30 +7,159 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Walimatul Khitan - Abidzar Alghifari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     html, body {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: #0f4735;
+      background: #0c3b2c;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
-    iframe {
+
+    /* ===== SPLASH SCREEN ===== */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 40%, #1a5c45 0%, #0c3b2c 55%, #08281e 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+    }
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-ornament {
+      width: 70px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c59b43, transparent);
+      margin: 14px auto;
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s both;
+    }
+    .splash-ornament::after {
+      content: '❖';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      color: #c59b43;
+      font-size: 13px;
+      background: #0c3b2c;
+      padding: 0 8px;
+    }
+
+    .splash-label {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 4px;
+      color: #c59b43;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    .splash-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(42px, 12vw, 58px);
+      color: #f2da92;
+      line-height: 1.25;
+      margin: 6px 0;
+      opacity: 0;
+      animation: scaleIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+      text-shadow: 0 4px 24px rgba(197, 155, 67, 0.25);
+    }
+
+    .splash-sub {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.65);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.7s both;
+    }
+
+    .splash-loader {
+      margin-top: 36px;
+      width: 36px;
+      height: 36px;
+      border: 2px solid rgba(197, 155, 67, 0.25);
+      border-top-color: #c59b43;
+      border-radius: 50%;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 1s both, spin 0.9s linear infinite 1s;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.88); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== IFRAME ===== */
+    #frame {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       border: none;
       display: block;
+      opacity: 0;
+      transition: opacity 0.6s ease 0.2s;
+    }
+    #frame.show {
+      opacity: 1;
     }
   </style>
 </head>
 <body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash">
+    <div class="splash-label">Walimatul Khitan</div>
+    <div class="splash-ornament"></div>
+    <div class="splash-name">Abidzar<br>Alghifari</div>
+    <div class="splash-ornament"></div>
+    <div class="splash-sub">26 Desember 2026</div>
+    <div class="splash-loader"></div>
+  </div>
+
+  <!-- UNDANGAN (iframe GAS) -->
   <iframe
+    id="frame"
     src="https://script.google.com/macros/s/AKfycbzxczKYdexZYRwDSlhZ6vAyqB9ox6kQv9TOO4-NuD4RIQJ9lw4ongwt741cLTcjkqmi4w/exec"
     allow="autoplay; clipboard-write"
     loading="eager"
     referrerpolicy="no-referrer-when-downgrade"
   ></iframe>
+
+  <script>
+    const splash = document.getElementById('splash');
+    const frame = document.getElementById('frame');
+
+    // Sembunyikan splash setelah 2.8 detik
+    setTimeout(() => {
+      splash.classList.add('hide');
+      frame.classList.add('show');
+    }, 2800);
+  </script>
 </body>
 </html>
