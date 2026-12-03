@@ -1332,10 +1332,11 @@
         
         <div class="momen-container">
           <div class="photo-frame polaroid">
-            <img src="src="https://lh3.googleusercontent.com/d/1fBBqE1nnFJyNyZMs_w-mBlpA50D2UvH7"" 
+            <img src="https://drive.google.com/thumbnail?id=1fBBqE1nnFJyNyZMs_w-mBlpA50D2UvH7&sz=w1000" 
                  alt="Abidzar Alghifari" 
                  onclick="bukaLightbox(this)"
-                 loading="lazy">
+                 loading="lazy"
+                 onerror="this.src='https://lh3.googleusercontent.com/d/1fBBqE1nnFJyNyZMs_w-mBlpA50D2UvH7=w1000'">
             <div class="caption-text">Abidzar</div>
           </div>
           <div class="photo-caption">
@@ -1606,7 +1607,15 @@ END:VCALENDAR`;
 
   function bukaLightbox(imgElement) {
     const box = document.getElementById('lightboxContent');
-    const highResSrc = imgElement.src;
+    let highResSrc = imgElement.src;
+    // Naikkan resolusi untuk lightbox
+    if (highResSrc.includes('sz=w1000')) {
+      highResSrc = highResSrc.replace('sz=w1000', 'sz=w1600');
+    } else if (highResSrc.includes('=w1000')) {
+      highResSrc = highResSrc.replace('=w1000', '=w1600');
+    } else if (highResSrc.includes('thumbnail?id=')) {
+      highResSrc = highResSrc.replace(/sz=w\d+/, 'sz=w1600');
+    }
     box.innerHTML = '<img src="' + highResSrc + '" alt="Momen Abidzar" style="width:100%; height:100%; object-fit:contain; background:#000;">';
     document.getElementById('lightbox').classList.add('show');
   }
