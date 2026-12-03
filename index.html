@@ -1087,9 +1087,100 @@
     .doa-box-momen .dalil-arabic { font-size: 15px; }
     .doa-box-momen .dalil-text { font-size: 13px; }
   }
+
+  /* ===== SPLASH SCREEN ===== */
+  #splash {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: radial-gradient(circle at 50% 38%, #1a5c45 0%, #0c3b2c 55%, #08281e 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+  }
+  #splash.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .splash-label {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(11px, 3vw, 13px);
+    letter-spacing: 4px;
+    color: #c59b43;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.25s both;
+  }
+  .splash-ornament {
+    width: 72px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c59b43, transparent);
+    margin: 14px auto;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+  .splash-ornament::after {
+    content: '❖';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: #c59b43;
+    font-size: 13px;
+    background: #0c3b2c;
+    padding: 0 8px;
+  }
+  .splash-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(44px, 13vw, 62px);
+    color: #f2da92;
+    line-height: 1.25;
+    margin: 4px 0;
+    opacity: 0;
+    animation: scaleIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+    text-shadow: 0 4px 28px rgba(197, 155, 67, 0.3);
+  }
+  .splash-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(12px, 3.2vw, 14px);
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.75s both;
+  }
+  .splash-loader {
+    margin-top: 40px;
+    width: 34px;
+    height: 34px;
+    border: 2px solid rgba(197, 155, 67, 0.22);
+    border-top-color: #c59b43;
+    border-radius: 50%;
+    opacity: 0;
+    animation: fadeUp 0.6s ease 1.05s both, spin 0.85s linear infinite 1.05s;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
 </style>
 </head>
 <body>
+
+<!-- ===== SPLASH SCREEN ===== -->
+<div id="splash">
+  <div class="splash-label">Walimatul Khitan</div>
+  <div class="splash-ornament"></div>
+  <div class="splash-name">Abidzar<br>Alghifari</div>
+  <div class="splash-ornament"></div>
+  <div class="splash-sub">26 Desember 2026</div>
+  <div class="splash-loader"></div>
+</div>
+
 
 <div id="rotate-warning">
   <div class="rotate-icon">📱</div>
@@ -1467,6 +1558,15 @@
 <audio id="bgMusic" loop preload="auto" playsinline></audio>
 
 <script>
+
+  // Splash screen
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      var splash = document.getElementById('splash');
+      if (splash) splash.classList.add('hide');
+    }, 2800);
+  });
+
   // ========== KONFIGURASI ==========
   const API_URL = 'https://script.google.com/macros/s/AKfycbzxczKYdexZYRwDSlhZ6vAyqB9ox6kQv9TOO4-NuD4RIQJ9lw4ongwt741cLTcjkqmi4w/exec';
   const MUSIC_URL = 'https://archive.org/download/lagu-anak-islami-shalawat-nabi-lagu-anak-indonesia-nusery-rhymes-64-kbps/Muhammad%20Hadi%20Assegaf%20-%20Muhammad%20Nabina%20(Shalawat)%20(Official%20Video)%20(64%20kbps).mp3';
